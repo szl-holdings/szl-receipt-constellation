@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640">
+<rect width="640" height="640" fill="#04060e"/>
+<circle cx="233.8" cy="425.53" r="4.31" fill="none" stroke="hsl(110,80%,48%)" stroke-width="1.1"/>
+<circle cx="142.55" cy="330.44" r="3.23" fill="none" stroke="hsl(121,80%,44%)" stroke-width="1.1"/>
+<circle cx="227.98" cy="425.68" r="5.13" fill="none" stroke="hsl(132,80%,76%)" stroke-width="1.1"/>
+<circle cx="306.25" cy="370.62" r="6.12" fill="none" stroke="hsl(143,80%,59%)" stroke-width="1.1"/>
+<circle cx="128.6" cy="296.36" r="5.42" fill="none" stroke="hsl(154,80%,81%)" stroke-width="1.1"/>
+<circle cx="382.38" cy="444.38" r="2.97" fill="none" stroke="hsl(165,80%,56%)" stroke-width="1.1"/>
+<circle cx="250.32" cy="262.28" r="4.75" fill="none" stroke="hsl(176,80%,80%)" stroke-width="1.1"/>
+<circle cx="237.79" cy="344.82" r="6.09" fill="none" stroke="hsl(187,80%,74%)" stroke-width="1.1"/>
+<circle cx="454.22" cy="376.91" r="3.27" fill="none" stroke="hsl(198,80%,76%)" stroke-width="1.1"/>
+<circle cx="205.64" cy="211.83" r="6.4" fill="none" stroke="hsl(209,80%,68%)" stroke-width="1.1"/>
+<circle cx="412.49" cy="387.39" r="3.65" fill="none" stroke="hsl(220,80%,78%)" stroke-width="1.1"/>
+<circle cx="410.45" cy="260.42" r="5.85" fill="none" stroke="hsl(231,80%,43%)" stroke-width="1.1"/>
+<circle cx="278.16" cy="244.74" r="5.15" fill="none" stroke="hsl(242,80%,78%)" stroke-width="1.1"/>
+<circle cx="516.92" cy="347.05" r="5.91" fill="none" stroke="hsl(253,80%,43%)" stroke-width="1.1"/>
+<circle cx="362.65" cy="193.39" r="5.67" fill="none" stroke="hsl(264,80%,39%)" stroke-width="1.1"/>
+<circle cx="427.26" cy="279.8" r="5.15" fill="none" stroke="hsl(275,80%,48%)" stroke-width="1.1"/>
+<circle cx="491.41" cy="250.6" r="4.58" fill="none" stroke="hsl(286,80%,48%)" stroke-width="1.1"/>
+<text x="20" y="30" fill="#9fe8ff" font-family="monospace" font-size="14">szl-receipt-constellation</text>
+<text x="20" y="615" fill="#5f7fa8" font-family="monospace" font-size="11"> szl-holo-card/v1.1-ds-sp head c5b0e118b8 manifest 40d8ce34603e5291</text>
+</svg>

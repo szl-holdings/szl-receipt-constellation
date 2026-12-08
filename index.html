@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SZL Receipt Constellation (3D)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <div class="hud-panel">
+    <h1>SZL Receipt Constellation</h1>
+    <p class="sub">Estate receipt graph in 3D — a static snapshot of an embedded layout, composed 2026-11-26. This Space is UNMAPPED; receipt-feed figures are UNKNOWN.</p>
+    <div class="counts" id="counts"></div>
+  </div>
+  <div class="hud-panel" id="detail" style="display:none">
+    <h2 id="d-title"></h2>
+    <p class="sub" id="d-snap">Snapshot note (2026-11-26), not a live receipt.</p>
+    <pre id="d-body"></pre>
+  </div>
+  <div class="hud-bottom">
+    <span>drag to rotate · scroll to zoom · click a node</span>
+    <span id="stamp">Graph layout: static snapshot composed 2026-11-26 (data.js) · source named: SZLHOLDINGS/wave-logs mesh + program-state ledger</span>
+    <span id="feed-counts">receipt feed: UNKNOWN. This Space is UNMAPPED.</span>
+  </div>
+</div>
+<noscript><div class="noscript">JavaScript disabled — flat receipt list: <ul id="flat"></ul></div></noscript>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="data.js"></script>
+<script>
+window.SZL_SPACE_ID = "SZLHOLDINGS/szl-receipt-constellation";
+/* Host: none chosen (HOST_OPTIONS.md). This same-origin path is option (c) as a local default only. */
+window.SZL_RECEIPT_FEED_URL = "receipt-feed.public.json";
+window.SZL_SPACE_NODE_MAP_URL = "space_node_map.json";
+</script>
+<script src="szl_receipt_feed_client.js"></script>
+<!-- draft: v1.1 public feed + space_node_map, same-origin default only; no host chosen -->
+<script src="app.js"></script>
+</body>
+</html>

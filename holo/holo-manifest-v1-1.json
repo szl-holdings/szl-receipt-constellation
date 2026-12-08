@@ -1,0 +1,19 @@
+{
+ "artifacts": [
+  ".gitattributes",
+  "Dockerfile",
+  "README.md",
+  "app.js",
+  "data.js",
+  "default.conf",
+  "index.html",
+  "style.css"
+ ],
+ "generated_utc": "2026-11-26T23:35:44Z",
+ "head": "c5b0e118b82208c0a0bed8836629ed00fb67392f",
+ "kind": "space",
+ "renderer": "device stdlib fibonacci-axon v11",
+ "repo": "SZLHOLDINGS/szl-receipt-constellation",
+ "schema": "szl-holo-card/v1.1-ds-sp",
+ "sig_namespace": "file"
+}
