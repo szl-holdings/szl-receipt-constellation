@@ -2,10 +2,21 @@
 
 Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/szl-receipt-constellation](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
 
+## Scope and data boundary
+
+The repository is an operational GitHub-side source mirror of the Hugging Face Space and documents a WebGL (three.js) explorer over the SZLHOLDINGS estate receipt mesh. The stated source of truth is SZLHOLDINGS/wave-logs mesh/2026-11-26/ouroboros/card-graph-v3/ plus the ouroboros program-state ledger. Clinical status and clinical data handling are UNKNOWN: the excerpt does not describe the repository as non-clinical or not for clinical use, and it states no PHI or patient-data policy.
+
 ## Run it
 
 - ```bash
 docker build -t szl-receipt-constellation . && docker run -p 7860:7860 szl-receipt-constellation
+## What this is NOT
+
+- A complete mirror of every Space file: 14 text files were mirrored, while Dockerfile and default.conf were skipped as binary or >256KB; binaries remain on the Space.
+- A guarantee of alignment after the documented wiring lap on 2026-12-08; later alignment is UNKNOWN.
+- A fully interactive no-JavaScript fallback: the documented fallback lists receipts in README order, and other fallback capabilities are UNKNOWN.
+- A source of modeled metrics: the Space card states that every node is MEASURED and specifies no modeled metrics.
+
 ```
 - Live instance: https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation
 
