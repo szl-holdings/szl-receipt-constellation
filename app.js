@@ -1,13 +1,64 @@
 /* cdn-provisioning probe 2026-11-26 */
 // SZL Receipt Constellation — three.js WebGL renderer (static, no build step)
 (function () {
+  var webglAvailable = false;
+  try {
+    var probeCanvas = document.createElement('canvas');
+    webglAvailable = !!(probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl'));
+  } catch (probeError) {
+    webglAvailable = false;
+  }
+  // honest fallback: real counts and nodes, no synthetic 3D
+  function renderFallback() {
+    var data = window.RECEIPT_DATA;
+    if (!data || !Array.isArray(data.nodes)) {
+      var missing = document.createElement('p');
+      missing.textContent = '3D view unavailable: receipt data failed to load (window.RECEIPT_DATA missing).';
+      document.body.appendChild(missing);
+      return;
+    }
+    var counts = Object.create(null), kinds = [], kindCounts = [];
+    data.nodes.forEach(function (n) {
+      if (!Object.prototype.hasOwnProperty.call(counts, n.kind)) kinds.push(n.kind);
+      counts[n.kind] = (counts[n.kind] || 0) + 1;
+    });
+    kinds.forEach(function (kind) { kindCounts.push(kind + ': ' + counts[kind]); });
+    var fallback = document.createElement('div');
+    var heading = document.createElement('h1');
+    heading.textContent = '3D view unavailable in this browser (no WebGL)';
+    fallback.appendChild(heading);
+    var summary = document.createElement('p');
+    summary.textContent = 'stamp: ' + data.stamp + ' · source: ' + data.source +
+      ' · nodes by kind: ' + kindCounts.join(', ') + ' · edges: ' + data.edges.length;
+    fallback.appendChild(summary);
+    var list = document.createElement('ul');
+    data.nodes.forEach(function (n) {
+      var item = document.createElement('li');
+      item.textContent = n.label + ' (' + n.kind + ')';
+      list.appendChild(item);
+    });
+    fallback.appendChild(list);
+    document.body.appendChild(fallback);
+  }
+  if (!webglAvailable) { renderFallback(); return; }
   var D = window.RECEIPT_DATA;
   var KIND_COLOR = { publish: '#FFD21E', artifact: '#5B8DFF', lap: '#B486FF', dataset: '#48C9A9', space: '#FF7D6B' };
   var scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x0b1220, 0.028);
   var camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 400);
   camera.position.set(0, 6, 42);
-  var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  var canvasesBeforeRenderer = Array.prototype.slice.call(document.getElementsByTagName('canvas'));
+  try {
+    var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  } catch (rendererError) {
+    var canvasesAfterRenderer = document.getElementsByTagName('canvas');
+    for (var i = canvasesAfterRenderer.length - 1; i >= 0; i--) {
+      var canvas = canvasesAfterRenderer[i];
+      if (canvasesBeforeRenderer.indexOf(canvas) === -1 && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    }
+    renderFallback();
+    return;
+  }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setSize(innerWidth, innerHeight);
   renderer.setClearColor(0x0b1220, 1);
@@ -120,7 +171,11 @@
       } else if (/KHIPU-R2/.test(note) && /14\.08/.test(note)) {
         note = "Score-like Khipu figures are UNKNOWN here. Khipu model: HOLD (abstention 2/6); not promoted.";
       } else {
-        note = note.replace(/re-measured/gi, "re-checked in this snapshot")
+        // Dec 14 fix: "live-API" must not become "recorded in this snapshot-API"; and the
+        // snapshot's own VERIFIED labels are the source report's claim, not re-checked here.
+        note = note.replace(/\blive-API\b/gi, "API")
+                   .replace(/\bVERIFIED\b/g, "reported as verified by its source report; not re-checked on this Space")
+                   .replace(/re-measured/gi, "re-checked in this snapshot")
                    .replace(/\bmeasured\b/gi, "recorded in this snapshot")
                    .replace(/\blive\b/gi, "recorded in this snapshot");
       }
