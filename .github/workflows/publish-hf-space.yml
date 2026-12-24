@@ -28,9 +28,9 @@ jobs:
       require-default-branch-tip: true
       runtime-identity: false
       dockerfile-path: Dockerfile
-      source-revision-file: szl-build-info.json
+      source-revision-file: .szl-source-revision
       include-readme: true
-      smoke-paths: '["/", "/healthz", "/api/build-info"]'
+      smoke-paths: '["/", "/healthz", "/api/source-revision"]'
       wait-running: 600
       prune: false
       restart-space: false
