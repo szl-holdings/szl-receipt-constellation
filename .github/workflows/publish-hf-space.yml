@@ -1,0 +1,38 @@
+name: Publish Constellation Space (exact source)
+
+# Owner-dispatched, revision-bound publication of SZLHOLDINGS/szl-receipt-constellation
+# through the central reusable publisher. Admission is enforced by the publisher's
+# invocation contract (szl-holdings/.github): only this repository, only refs/heads/main,
+# exact github.sha, no visibility changes, no other Spaces.
+#
+# REQUIRES (owner actions before first run):
+# - the admission extension in szl-holdings/.github that admits this caller binding;
+# - repository secret HF_TOKEN with write access to SZLHOLDINGS/szl-receipt-constellation.
+# The `uses:` pin must be updated to the merged .github revision before enabling.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Exact-source publish, bind revision, attest live state
+    uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml@fcb80b28d594f653f7c2d6f25ebfdb66b50961a8
+    with:
+      hf-repo: SZLHOLDINGS/szl-receipt-constellation
+      ref: ${{ github.sha }}
+      require-default-branch-tip: true
+      runtime-identity: false
+      dockerfile-path: Dockerfile
+      source-revision-file: szl-build-info.json
+      include-readme: true
+      smoke-paths: '["/", "/healthz", "/api/build-info"]'
+      wait-running: 600
+      prune: false
+      restart-space: false
+    secrets:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
