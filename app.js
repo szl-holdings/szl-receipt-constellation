@@ -11,6 +11,12 @@
   // honest fallback: real counts and nodes, no synthetic 3D
   function renderFallback() {
     var data = window.RECEIPT_DATA;
+    if (!data || !Array.isArray(data.nodes)) {
+      var missing = document.createElement('p');
+      missing.textContent = '3D view unavailable: receipt data failed to load (window.RECEIPT_DATA missing).';
+      document.body.appendChild(missing);
+      return;
+    }
     var counts = Object.create(null), kinds = [], kindCounts = [];
     data.nodes.forEach(function (n) {
       if (!Object.prototype.hasOwnProperty.call(counts, n.kind)) kinds.push(n.kind);
