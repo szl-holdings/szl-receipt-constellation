@@ -1,3 +1,19 @@
+---
+title: SZL Receipt Constellation (3D)
+emoji: 🌌
+colorFrom: indigo
+colorTo: purple
+sdk: docker
+app_port: 7860
+app_file: index.html
+pinned: false
+license: apache-2.0
+short_description: 3D receipt-chain graph in WebGL, all nodes MEASURED
+tags:
+  - szl
+  - receipts
+---
+
 # szl-receipt-constellation (GitHub backing repo: WIRED)
 
 Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/szl-receipt-constellation](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
