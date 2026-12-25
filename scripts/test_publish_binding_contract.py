@@ -50,8 +50,15 @@ def test_dockerfile_mirrors_live_space_shape():
 
 
 def test_caller_workflow_binding_and_guards():
-    assert "uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml@" in _WORKFLOW
-    assert re.search(r"@[0-9a-f]{40}\s*$", _WORKFLOW, re.MULTILINE), "uses pin must be an exact SHA"
+    uses = re.search(r"^\s*uses: (\S+)$", _WORKFLOW, re.MULTILINE)
+    assert uses, "publisher uses declaration required"
+    assert uses.group(1).startswith(
+        "szl-holdings/.github/.github/workflows/reusable-hf-deploy-constellation.yml@"
+    ), "constellation must invoke its dedicated publisher, not A11oy's"
+    assert re.fullmatch(
+        r"szl-holdings/.github/.github/workflows/reusable-hf-deploy-constellation.yml@[0-9a-f]{40}",
+        uses.group(1),
+    ), "publisher must be pinned to one exact full commit SHA"
     assert "hf-repo: SZLHOLDINGS/szl-receipt-constellation" in _WORKFLOW
     assert "require-default-branch-tip: true" in _WORKFLOW
     assert "runtime-identity: false" in _WORKFLOW
