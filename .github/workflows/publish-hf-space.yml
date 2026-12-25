@@ -25,7 +25,7 @@ jobs:
       contents: read
       id-token: write
       attestations: write
-    uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy-constellation.yml@2748e4f2d40e54cb2d95633efb85735250404685
+    uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy-constellation.yml@63891551e06a64e74f9bf1775d3e3f27aa8f0e85
     with:
       hf-repo: SZLHOLDINGS/szl-receipt-constellation
       ref: ${{ github.sha }}
