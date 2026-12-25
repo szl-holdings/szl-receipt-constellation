@@ -21,6 +21,10 @@ permissions:
 jobs:
   publish:
     name: Exact-source publish, bind revision, attest live state
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml@2748e4f2d40e54cb2d95633efb85735250404685
     with:
       hf-repo: SZLHOLDINGS/szl-receipt-constellation
