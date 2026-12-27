@@ -8,64 +8,10 @@ app_port: 7860
 app_file: index.html
 pinned: false
 license: apache-2.0
-short_description: 3D receipt-chain graph in WebGL, all nodes MEASURED
+short_description: Explore a dated snapshot of 42 receipt graph nodes
 tags:
   - szl
   - receipts
----
-
-# szl-receipt-constellation (GitHub backing repo: WIRED)
-
-Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/szl-receipt-constellation](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
-
-## Scope and data boundary
-
-The repository is an operational GitHub-side source mirror of the Hugging Face Space and documents a WebGL (three.js) explorer over the SZLHOLDINGS estate receipt mesh. The stated source of truth is SZLHOLDINGS/wave-logs mesh/2026-11-26/ouroboros/card-graph-v3/ plus the ouroboros program-state ledger. Clinical status and clinical data handling are UNKNOWN: the excerpt does not describe the repository as non-clinical or not for clinical use, and it states no PHI or patient-data policy.
-
-## Run it
-
-- ```bash
-docker build -t szl-receipt-constellation . && docker run -p 7860:7860 szl-receipt-constellation
-## What this is NOT
-
-- A complete mirror of every Space file: 14 text files were mirrored, while Dockerfile and default.conf were skipped as binary or >256KB; binaries remain on the Space.
-- A guarantee of alignment after the documented wiring lap on 2026-12-08; later alignment is UNKNOWN.
-- A fully interactive no-JavaScript fallback: the documented fallback lists receipts in README order, and other fallback capabilities are UNKNOWN.
-- A source of modeled metrics: the Space card states that every node is MEASURED and specifies no modeled metrics.
-
-```
-- Live instance: https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation
-
-## Alignment facts
-
-- Text files mirrored from the Space tree: 14
-- Skipped (binary or >256KB): Dockerfile, default.conf. Binaries remain on the Space; nothing was fabricated to fill them.
-- Alignment receipt: SZLHOLDINGS/wave-logs mesh/2026-12-08/ouroboros/github-wiring-lap/
-
-## Original backing README (verbatim, preserved)
-
-> # szl-receipt-constellation
-> Backing repo for HF Space SZLHOLDINGS/szl-receipt-constellation (szl-holdings estate alignment, LAP133 fire)
-
-## Space card (from the Space README)
-
----
-title: SZL Receipt Constellation (3D)
-emoji: 🌌
-colorFrom: indigo
-colorTo: purple
-sdk: docker
-app_port: 7860
-app_file: index.html
-pinned: false
-license: apache-2.0
-short_description: 3D receipt-chain graph in WebGL, all nodes MEASURED
-tags:
-  - szl
-  - receipts
-  - threejs
-  - webgl
-  - 3d
 ---
 
 <!-- SZL-ESTATE-CARD:v2:START -->
@@ -76,31 +22,36 @@ tags:
 [Product](https://a-11-oy.com) · [Proof](https://a11oy.net) · [GitHub](https://github.com/szl-holdings) · [HF org](https://huggingface.co/SZLHOLDINGS)
 <!-- SZL-ESTATE-CARD:v2:END -->
 
-# SZL Receipt Constellation — the estate's receipt chain in 3D
-<!-- HOLO3D:v1 -->
-## SZL Holo-Stats 3D
+# Receipt Constellation
 
-![SZL Holo-Stats 3D](assets/holo_stats_3d.svg)
+[Open the 3D graph](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation) · [View the source](https://github.com/szl-holdings/szl-receipt-constellation)
 
-*Live hub metrics, isometric holo render, geometrically non-overlapping, 2026-11-26T23:35Z. Receipts: SZLHOLDINGS/wave-logs mesh/2026-11-26/ouroboros/holo3d-cards/*
+Explore 42 nodes in the **November 26, 2026 snapshot**. Each node represents a published artifact, dataset, Space, report or recorded step. Edges show how those records relate. Drag to rotate, scroll to zoom and select a node to read its snapshot note.
 
-<p align="center"><img src="https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation/resolve/main/holo/banner.svg" alt="SZL Holo Banner"></p>
+The layout is embedded in [data.js](https://github.com/szl-holdings/szl-receipt-constellation/blob/main/data.js). The source report cites [SZLHOLDINGS/wave-logs](https://huggingface.co/datasets/SZLHOLDINGS/wave-logs) at `mesh/2026-11-26/ouroboros/card-graph-v3/` and the Ouroboros program ledger. Public access to that dataset may be restricted. The viewer does not independently verify the report's claims.
 
+## Reading the evidence
 
-WebGL (three.js) explorer over the estate receipt mesh: nodes are MEASURED
-receipts (publish receipts, reports, laps, datasets) with their real SHAs and
-stamps; edges are ledger relations (validates / produced / supersedes /
-re-measured / published-to). Drag rotates, scroll zooms, click opens the raw
-node JSON.
+- **Graph counts** describe the embedded snapshot. They cannot establish the size of the current estate.
+- **Receipt feed** shows `UNKNOWN` because this Space has no mapping to a current receipt count. A feed failure leaves the graph available.
+- **Hub listings** are reported inventory. A listing alone cannot establish execution, measurement or verification.
 
-**Source of truth:** [SZLHOLDINGS/wave-logs](https://huggingface.co/datasets/SZLHOLDINGS/wave-logs)
-mesh/2026-11-26/ouroboros/card-graph-v3/ + the ouroboros program-state ledger.
+If WebGL or the external Three.js library is unavailable, the page shows a scrollable list of the same nodes. Both views require JavaScript.
 
-- Static SDK: no build step, no server, first paint is the card itself.
-- No-JS fallback: receipts remain listed in this README order; nothing hidden.
-- Honesty gates verbatim: every node MEASURED, no modeled metrics.
+![Historical receipt graph artwork from November 26, 2026](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation/resolve/main/holo/banner.svg)
 
+## Check the release
+
+The Docker Space serves static files through nginx. The [source revision](https://szlholdings-szl-receipt-constellation.hf.space/api/source-revision) identifies the published GitHub commit. The [health endpoint](https://szlholdings-szl-receipt-constellation.hf.space/healthz) checks the server. Neither endpoint verifies model output, receipt signatures or the age of the graph.
+
+From the source checkout, run the offline fallback checks with Node.js.
+
+```sh
+node --test tests/receipt-fallback.test.cjs
+```
+
+The exact-source publisher generates `.szl-source-revision` for the image. Keep that file out of source control.
 
 ## Governance provenance
 
-Governed asset of the SZLHOLDINGS estate (szl governance program, measured-truth doctrine); provenance receipts are published under github.com/szl-holdings governance repositories.
+The [source history](https://github.com/szl-holdings/szl-receipt-constellation/commits/main/) preserves the original mirror notes and subsequent changes. The December 8, 2026 wiring record cites `SZLHOLDINGS/wave-logs` at `mesh/2026-12-08/ouroboros/github-wiring-lap/`. It describes that import only.
