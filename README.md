@@ -32,7 +32,7 @@ The layout is embedded in [data.js](https://github.com/szl-holdings/szl-receipt-
 
 ## Scope and data boundary
 
-This viewer displays the bundled graph and public status files. It accepts no private uploads, credentials or patient records. The 3D library loads from the public unpkg CDN. When that dependency is unavailable, JavaScript renders the bundled list.
+This non-clinical viewer is not for clinical use. It displays the bundled graph and public status files. It accepts no private uploads, credentials or patient records. The 3D library loads from the public unpkg CDN. When that dependency is unavailable, JavaScript renders the bundled list.
 
 ## Limitations
 
