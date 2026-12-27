@@ -8,40 +8,57 @@
   } catch (probeError) {
     webglAvailable = false;
   }
-  // honest fallback: real counts and nodes, no synthetic 3D
-  function renderFallback() {
-    var data = window.RECEIPT_DATA;
-    if (!data || !Array.isArray(data.nodes)) {
-      var missing = document.createElement('p');
-      missing.textContent = '3D view unavailable: receipt data failed to load (window.RECEIPT_DATA missing).';
-      document.body.appendChild(missing);
-      return;
-    }
-    var counts = Object.create(null), kinds = [], kindCounts = [];
-    data.nodes.forEach(function (n) {
-      if (!Object.prototype.hasOwnProperty.call(counts, n.kind)) kinds.push(n.kind);
-      counts[n.kind] = (counts[n.kind] || 0) + 1;
+  // The evidence panel operates independently of WebGL and the CDN.
+  // Live receipt-feed line (fail closed -> UNKNOWN). UNMAPPED: do not show receipt_counts from another dataset.
+  if (window.SZLReceiptFeed) {
+    SZLReceiptFeed.loadAll().then(function (pair) {
+      var el = document.getElementById('feed-counts');
+      if (!el) return;
+      var fig = SZLReceiptFeed.figureForSpace(pair.feed, pair.map, SZLReceiptFeed.spaceId(), 'receipt_counts', 'receipts_folder_json_files');
+      var basis = (pair.map && SZLReceiptFeed.mappingEntry(pair.map, SZLReceiptFeed.spaceId()) || {}).basis || 'this Space is UNMAPPED';
+      el.textContent = 'receipt feed: ' + fig.display +
+        ' (' + (fig.reason || 'SPACE_UNMAPPED') + ': ' + basis + ')';
+      el.setAttribute('data-reason', fig.reason || 'SPACE_UNMAPPED');
+      el.setAttribute('data-evidence', fig.evidence);
+    }).catch(function () {
+      var el = document.getElementById('feed-counts');
+      if (el) el.textContent = 'receipt feed: UNKNOWN (feed unavailable).';
     });
-    kinds.forEach(function (kind) { kindCounts.push(kind + ': ' + counts[kind]); });
-    var fallback = document.createElement('div');
-    var heading = document.createElement('h1');
-    heading.textContent = '3D view unavailable in this browser (no WebGL)';
+  } else {
+    var elMissing = document.getElementById('feed-counts');
+    if (elMissing) elMissing.textContent = 'receipt feed: UNKNOWN (client unavailable). This Space is UNMAPPED.';
+  }
+
+  function renderFallback() {
+    document.body.classList.add('snapshot-mode');
+    var fallback = document.createElement('main');
+    fallback.className = 'snapshot-list';
+    var heading = document.createElement('h2');
+    heading.textContent = 'Graph snapshot';
     fallback.appendChild(heading);
     var summary = document.createElement('p');
-    summary.textContent = 'stamp: ' + data.stamp + ' · source: ' + data.source +
-      ' · nodes by kind: ' + kindCounts.join(', ') + ' · edges: ' + data.edges.length;
     fallback.appendChild(summary);
+    document.body.appendChild(fallback);
+    if (!D || !Array.isArray(D.nodes) || !Array.isArray(D.edges)) {
+      summary.textContent = 'Snapshot unavailable. Node and edge counts are UNKNOWN.';
+      return;
+    }
+    summary.textContent = D.nodes.length + (D.nodes.length === 1 ? ' node · ' : ' nodes · ') + D.edges.length +
+      ' edges · 3D view unavailable';
     var list = document.createElement('ul');
-    data.nodes.forEach(function (n) {
+    D.nodes.forEach(function (n) {
       var item = document.createElement('li');
       item.textContent = n.label + ' (' + n.kind + ')';
       list.appendChild(item);
     });
     fallback.appendChild(list);
-    document.body.appendChild(fallback);
   }
-  if (!webglAvailable) { renderFallback(); return; }
   var D = window.RECEIPT_DATA;
+  if (!webglAvailable || !window.THREE || typeof window.THREE.Scene !== 'function' ||
+      !D || !Array.isArray(D.nodes) || !Array.isArray(D.edges)) {
+    renderFallback();
+    return;
+  }
   var KIND_COLOR = { publish: '#FFD21E', artifact: '#5B8DFF', lap: '#B486FF', dataset: '#48C9A9', space: '#FF7D6B' };
   var scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x0b1220, 0.028);
@@ -209,20 +226,4 @@
     renderer.render(scene, camera);
   }
   tick();
-  // Live receipt-feed line (fail closed -> UNKNOWN). UNMAPPED: do not show receipt_counts from another dataset.
-  if (window.SZLReceiptFeed) {
-    SZLReceiptFeed.loadAll().then(function (pair) {
-      var el = document.getElementById('feed-counts');
-      if (!el) return;
-      var fig = SZLReceiptFeed.figureForSpace(pair.feed, pair.map, SZLReceiptFeed.spaceId(), 'receipt_counts', 'receipts_folder_json_files');
-      var basis = (pair.map && SZLReceiptFeed.mappingEntry(pair.map, SZLReceiptFeed.spaceId()) || {}).basis || 'this Space is UNMAPPED';
-      el.textContent = 'receipt feed: ' + fig.display +
-        ' (' + (fig.reason || 'SPACE_UNMAPPED') + ': ' + basis + ')';
-      el.setAttribute('data-reason', fig.reason || 'SPACE_UNMAPPED');
-      el.setAttribute('data-evidence', fig.evidence);
-    });
-  } else {
-    var elMissing = document.getElementById('feed-counts');
-    if (elMissing) elMissing.textContent = 'receipt feed: UNKNOWN (client unavailable). This Space is UNMAPPED.';
-  }
 })();
