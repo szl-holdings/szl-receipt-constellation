@@ -13,3 +13,14 @@ canvas{display:block}
 .tip span{color:#8A97B4}
 .noscript{padding:24px;color:#E8EEF9}
 #detail{position:fixed;right:14px;top:60px;max-width:420px}
+
+/* Allow the full snapshot to scroll when the renderer is unavailable. */
+body.snapshot-mode { overflow: auto; overflow-wrap: anywhere; }
+.snapshot-mode #hud, .snapshot-mode .hud-bottom { position: static; }
+.snapshot-mode .hud-bottom { display: grid; gap: 6px; color: #AAB6D3; }
+.snapshot-mode .hud-bottom > :first-child { display: none; }
+.snapshot-list { padding: 0 18px 32px; max-width: 60rem; }
+.snapshot-list h2 { margin: 8px 0; font-size: 18px; }
+.snapshot-list p { color: #AAB6D3; font-size: 14px; }
+.snapshot-list ul { list-style: none; padding: 0; }
+.snapshot-list li { padding: 10px 0; border-top: 1px solid #293650; }
