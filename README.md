@@ -30,13 +30,17 @@ Explore 42 nodes in the **November 26, 2026 snapshot**. Each node represents a p
 
 The layout is embedded in [data.js](https://github.com/szl-holdings/szl-receipt-constellation/blob/main/data.js). The source report cites [SZLHOLDINGS/wave-logs](https://huggingface.co/datasets/SZLHOLDINGS/wave-logs) at `mesh/2026-11-26/ouroboros/card-graph-v3/` and the Ouroboros program ledger. Public access to that dataset may be restricted. The viewer does not independently verify the report's claims.
 
-## Reading the evidence
+## Scope and data boundary
+
+This viewer displays the bundled graph and public status files. It accepts no private uploads, credentials or patient records. The 3D library loads from the public unpkg CDN. When that dependency is unavailable, JavaScript renders the bundled list.
+
+## Limitations
 
 - **Graph counts** describe the embedded snapshot. They cannot establish the size of the current estate.
 - **Receipt feed** shows `UNKNOWN` because this Space has no mapping to a current receipt count. A feed failure leaves the graph available.
 - **Hub listings** are reported inventory. A listing alone cannot establish execution, measurement or verification.
 
-If WebGL or the external Three.js library is unavailable, the page shows a scrollable list of the same nodes. Both views require JavaScript.
+The scrollable list preserves access to the node labels. The interactive 3D layout requires WebGL.
 
 ![Historical receipt graph artwork from November 26, 2026](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation/resolve/main/holo/banner.svg)
 
